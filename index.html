@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tableau de bord – Prévisions 3 jours</title>
+<style>
+/* FOND ET TYPOGRAPHIE */
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg,#f4f6f8,#e8eef3);
+  margin:0;
+  padding:20px;
+}
+h1 {
+  text-align:center;
+  font-size:24px;
+  color:#1e88e5;
+  margin-bottom:25px;
+  letter-spacing:1px;
+}
+
+/* DASHBOARD */
+.dashboard {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:20px;
+}
+
+/* CARTES */
+.card {
+  background: linear-gradient(145deg,#ffffff,#f1f5f9);
+  border-radius:15px;
+  padding:20px;
+  box-shadow:0 8px 20px rgba(0,0,0,0.08);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow:0 12px 25px rgba(0,0,0,0.12);
+}
+.card h2 {
+  font-size:18px;
+  margin-bottom:15px;
+  text-align:center;
+  color:#333;
+  font-weight:600;
+  border-bottom:2px solid #1e88e5;
+  padding-bottom:8px;
+}
+
+/* LABELS ET INPUTS */
+label {
+  font-size:13px;
+  display:block;
+  margin-top:12px;
+  color:#555;
+  font-weight:500;
+}
+input, select, textarea {
+  width:100%;
+  padding:10px 12px;
+  margin-top:5px;
+  border-radius:12px;
+  border:1px solid #ccc;
+  font-size:14px;
+  transition: all 0.3s;
+  box-sizing:border-box;
+}
+input:focus, select:focus, textarea:focus {
+  border-color:#1e88e5;
+  box-shadow:0 0 8px rgba(30,136,229,0.2);
+  outline:none;
+}
+textarea {
+  resize:vertical;
+}
+
+/* PREVIEW DES ICONES */
+.preview {
+  text-align:center;
+  margin-top:15px;
+  padding:10px 0;
+  background:#f0f4f8;
+  border-radius:12px;
+}
+.preview img {
+  max-width:250px;
+  transition: transform 0.3s;
+}
+.preview img:hover {
+  transform: scale(1.1);
+}
+
+/* BOUTON SAUVEGARDER */
+button {
+  margin-top:25px;
+  width:100%;
+  padding:14px;
+  font-size:16px;
+  background:#1e88e5;
+  color:#fff;
+  border:none;
+  border-radius:12px;
+  cursor:pointer;
+  font-weight:600;
+  transition: all 0.3s;
+}
+button:hover {
+  background:#1565c0;
+  transform: translateY(-2px);
+  box-shadow:0 6px 15px rgba(0,0,0,0.15);
+}
+
+/* STATUS */
+.status {
+  text-align:center;
+  margin-top:18px;
+  font-size:15px;
+  color:#1e88e5;
+  font-weight:500;
+}
+</style>
+</head>
+<body>
+
+<!-- FORMULAIRE DE CONNEXION -->
+<div id="login" style="max-width:300px;margin:50px auto;text-align:center;padding:20px;background:#fff;border-radius:12px;box-shadow:0 8px 20px rgba(0,0,0,0.08);">
+  <h2>Connexion administrateur</h2>
+  <input type="email" id="email" placeholder="Email" style="width:100%;padding:10px;margin-top:10px;border-radius:8px;border:1px solid #ccc;"><br>
+  <input type="password" id="password" placeholder="Mot de passe" style="width:100%;padding:10px;margin-top:10px;border-radius:8px;border:1px solid #ccc;"><br>
+  <button id="loginBtn" style="margin-top:15px;padding:10px 20px;background:#1e88e5;color:#fff;border:none;border-radius:8px;cursor:pointer;">Se connecter</button>
+  <p id="loginStatus" style="color:red;margin-top:10px;"></p>
+</div>
+
+<!-- TABLEAU DE BORD -->
+<h1>Tableau de bord – Prévisions météo 3 jours</h1>
+
+<div class="dashboard">
+  <!-- JOUR 1 -->
+  <div class="card" id="card1">
+    <h2 id="title1">Jour 1</h2>
+    <label>Date</label>
+    <input type="date" id="date1">
+    <label>Condition météo</label>
+    <select id="condition1"></select>
+    <div class="preview"><img id="icon1"></div>
+    <label>Description</label>
+    <textarea id="desc1" rows="3"></textarea>
+  </div>
+
+  <!-- JOUR 2 -->
+  <div class="card" id="card2">
+    <h2 id="title2">Jour 2</h2>
+    <label>Date</label>
+    <input type="date" id="date2">
+    <label>Condition météo</label>
+    <select id="condition2"></select>
+    <div class="preview"><img id="icon2"></div>
+    <label>Description</label>
+    <textarea id="desc2" rows="3"></textarea>
+  </div>
+
+  <!-- JOUR 3 -->
+  <div class="card" id="card3">
+    <h2 id="title3">Jour 3</h2>
+    <label>Date</label>
+    <input type="date" id="date3">
+    <label>Condition météo</label>
+    <select id="condition3"></select>
+    <div class="preview"><img id="icon3"></div>
+    <label>Description</label>
+    <textarea id="desc3" rows="3"></textarea>
+  </div>
+</div>
+
+<button id="save">💾 Sauvegarder les prévisions</button>
+<div class="status" id="status"></div>
+
+<!-- FIREBASE -->
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.8.0/firebase-app.js";
+import { getFirestore, doc, setDoc, getDoc } from "https://www.gstatic.com/firebasejs/12.8.0/firebase-firestore.js";
+import { getAuth, signInWithEmailAndPassword, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/12.8.0/firebase-auth.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyCYida0D9BAlCHrT8h3eAZ20ldGlENE_GQ",
+  authDomain: "previsions3jours.firebaseapp.com",
+  projectId: "previsions3jours",
+  storageBucket: "previsions3jours.firebasestorage.app",
+  messagingSenderId: "631726155100",
+  appId: "1:631726155100:web:449182b690a1b485864d99",
+  measurementId: "G-GJBY1Q413Z"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+const auth = getAuth(app);
+
+const conditions = {
+  soleil:{label:"Ensoleillé",icon:"https://primary.jwwb.nl/public/q/t/q/temp-uozhroxmecrdemnjgoky/soleil-high-5ydohv.png"},
+  soleil_nuages:{label:"Soleil et nuages",icon:"https://primary.jwwb.nl/public/q/t/q/temp-uozhroxmecrdemnjgoky/soleil-et-nuage-high.png"},
+  eclaircies:{label:"Éclaircies",icon:"https://primary.jwwb.nl/public/q/t/q/temp-uozhroxmecrdemnjgoky/eclaircies-high.png"},
+  nuageux:{label:"Nuageux",icon:"https://primary.jwwb.nl/public/q/t/q/temp-uozhroxmecrdemnjgoky/nuageux-high-nctmr4.png"},
+
+  averses_localisées:{label:"Averses localisées",icon:"https://primary.jwwb.nl/public/q/t/q/temp-uozhroxmecrdemnjgoky/passages-pluvieux-high-qpysrh.png"},
+  pluie_faible:{label:"Pluie faible",icon:"https://primary.jwwb.nl/public/q/t/q/temp-uozhroxmecrdemnjgoky/pluie-faible-high-lwo4k5.png"},
+  pluie_moderee:{label:"Pluie modérée",icon:"https://primary.jwwb.nl/public/q/t/q/temp-uozhroxmecrdemnjgoky/pluie-mod-r-high-omk8vs.png"},
+  pluie_forte:{label:"Pluie forte",icon:"https://primary.jwwb.nl/public/q/t/q/temp-uozhroxmecrdemnjgoky/pluie-forte-high.png"},
+
+  orage:{label:"Orages",icon:"https://primary.jwwb.nl/public/q/t/q/temp-uozhroxmecrdemnjgoky/orage-high-2ijlyg.png"},
+  orage_isolé:{label:"Orages isolés",icon:"https://primary.jwwb.nl/public/q/t/q/temp-uozhroxmecrdemnjgoky/passages-orageux-high-6ppgfs.png"},
+  orage_violent:{label:"Orages violents",icon:"https://primary.jwwb.nl/public/q/t/q/temp-uozhroxmecrdemnjgoky/orage-fort-high.png"},
+
+  neige_localisée:{label:"Neige localisée",icon:"https://primary.jwwb.nl/public/q/t/q/temp-uozhroxmecrdemnjgoky/neige-claircies-high-ajzfn1.png"},
+  neige_faible:{label:"Neige faible",icon:"https://primary.jwwb.nl/public/q/t/q/temp-uozhroxmecrdemnjgoky/neige-faible-high-goeaq0.png"},
+  neige_modere:{label:"Neige modérée",icon:"https://primary.jwwb.nl/public/q/t/q/temp-uozhroxmecrdemnjgoky/neige-mod-r-high-hw687j.png"},
+  neige_forte:{label:"Neige forte",icon:"https://primary.jwwb.nl/public/q/t/q/temp-uozhroxmecrdemnjgoky/neige-forte-high.png"},
+
+  pluie_neige:{label:"Pluie et neige mêlées",icon:"https://primary.jwwb.nl/public/q/t/q/temp-uozhroxmecrdemnjgoky/copie_de_copie_de_aesthetic_phone_mockup_instagram_post__9_-removebg-preview-high.png"},
+
+  vent_faible:{label:"Vent faible",icon:"https://primary.jwwb.nl/public/q/t/q/temp-uozhroxmecrdemnjgoky/logo_initiale_marron-_gourmand_-l-gant_minimaliste-removebg-preview-high.png"},
+  vent_modere:{label:"Vent modéré",icon:"https://primary.jwwb.nl/public/q/t/q/temp-uozhroxmecrdemnjgoky/logo_initiale_marron-_gourmand_-l-gant_minimaliste__1_-removebg-preview-high-062t0p.png"},
+  vent_fort:{label:"Vent fort",icon:"https://primary.jwwb.nl/public/q/t/q/temp-uozhroxmecrdemnjgoky/logo_initiale_marron-_gourmand_-l-gant_minimaliste__2_-removebg-preview-removebg-preview-high.png"},
+  vent_tres_fort:{label:"Vent très fort",icon:"https://primary.jwwb.nl/public/q/t/q/temp-uozhroxmecrdemnjgoky/logo_initiale_marron-_gourmand_-l-gant_minimaliste__3_-removebg-preview-high.png"}
+};
+
+
+function initSelect(n){
+  const select = document.getElementById("condition"+n);
+  const icon = document.getElementById("icon"+n);
+  for(const key in conditions){
+    const o = document.createElement("option");
+    o.value = key;
+    o.textContent = conditions[key].label;
+    select.appendChild(o);
+  }
+  select.onchange = () => icon.src = conditions[select.value].icon;
+  icon.src = conditions[select.value].icon;
+}
+
+function updateTitle(n){
+  const dateInput = document.getElementById("date"+n);
+  const title = document.getElementById("title"+n);
+  dateInput.addEventListener("change",()=> {
+    if(dateInput.value){
+      const options = {weekday:'short',day:'numeric',month:'short'};
+      const d = new Date(dateInput.value);
+      title.textContent = d.toLocaleDateString('fr-FR', options);
+    } else {
+      title.textContent = "Jour "+n;
+    }
+  });
+}
+
+[1,2,3].forEach(n=>{
+  initSelect(n);
+  updateTitle(n);
+});
+
+async function loadData(){
+  for(let i=1;i<=3;i++){
+    const docRef = doc(db,"previsions3jours","jour"+i);
+    const snap = await getDoc(docRef);
+    if(snap.exists()){
+      const data = snap.data();
+      document.getElementById("date"+i).value = data.date || '';
+      document.getElementById("condition"+i).value = data.condition || '';
+      document.getElementById("icon"+i).src = conditions[data.condition]?.icon || '';
+      document.getElementById("desc"+i).value = data.description || '';
+      if(data.date) updateTitle(i);
+    }
+  }
+}
+
+// SAUVEGARDER LES DONNÉES
+document.getElementById("save").onclick = async ()=> {
+  for(let i=1;i<=3;i++){
+    await setDoc(doc(db,"previsions3jours","jour"+i),{
+      date:document.getElementById("date"+i).value,
+      condition:document.getElementById("condition"+i).value,
+      description:document.getElementById("desc"+i).value
+    });
+  }
+  document.getElementById("status").textContent="✅ Prévisions sauvegardées avec succès";
+};
+
+// AUTHENTICATION FIREBASE
+// Masquer le dashboard avant login
+document.getElementById("save").style.display="none";
+document.querySelector(".dashboard").style.display="none";
+document.querySelector("h1").style.display="none";
+
+// Vérifier si utilisateur connecté
+onAuthStateChanged(auth, user=>{
+  if(user){
+    document.getElementById("login").style.display="none";
+    document.getElementById("save").style.display="block";
+    document.querySelector(".dashboard").style.display="grid";
+    document.querySelector("h1").style.display="block";
+    loadData();
+  } else {
+    document.getElementById("login").style.display="block";
+    document.getElementById("save").style.display="none";
+    document.querySelector(".dashboard").style.display="none";
+    document.querySelector("h1").style.display="none";
+  }
+});
+
+// Bouton connexion
+document.getElementById("loginBtn").onclick = async ()=>{
+  const email = document.getElementById("email").value;
+  const password = document.getElementById("password").value;
+  try{
+    await signInWithEmailAndPassword(auth,email,password);
+  }catch(e){
+    document.getElementById("loginStatus").textContent="❌ Email ou mot de passe incorrect";
+  }
+};
+</script>
+
+</body>
+</html>
