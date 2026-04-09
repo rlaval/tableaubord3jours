@@ -5,7 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Tableau de bord – Prévisions 3 jours</title>
 <style>
-/* FOND ET TYPOGRAPHIE */
 body {
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
   background: linear-gradient(135deg,#f4f6f8,#e8eef3);
@@ -19,21 +18,18 @@ h1 {
   margin-bottom:25px;
   letter-spacing:1px;
 }
-
-/* DASHBOARD */
 .dashboard {
   display:grid;
   grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
   gap:20px;
 }
-
-/* CARTES */
 .card {
   background: linear-gradient(145deg,#ffffff,#f1f5f9);
   border-radius:15px;
   padding:20px;
   box-shadow:0 8px 20px rgba(0,0,0,0.08);
   transition: transform 0.3s, box-shadow 0.3s;
+  position:relative;
 }
 .card:hover {
   transform: translateY(-5px);
@@ -48,8 +44,6 @@ h1 {
   border-bottom:2px solid #1e88e5;
   padding-bottom:8px;
 }
-
-/* LABELS ET INPUTS */
 label {
   font-size:13px;
   display:block;
@@ -72,11 +66,7 @@ input:focus, select:focus, textarea:focus {
   box-shadow:0 0 8px rgba(30,136,229,0.2);
   outline:none;
 }
-textarea {
-  resize:vertical;
-}
-
-/* PREVIEW DES ICONES */
+textarea { resize:vertical; }
 .preview {
   text-align:center;
   margin-top:15px;
@@ -85,14 +75,10 @@ textarea {
   border-radius:12px;
 }
 .preview img {
-  max-width:250px;
+  max-width:350px;
   transition: transform 0.3s;
 }
-.preview img:hover {
-  transform: scale(1.1);
-}
-
-/* BOUTON SAUVEGARDER */
+.preview img:hover { transform: scale(1.05); }
 button {
   margin-top:25px;
   width:100%;
@@ -111,8 +97,6 @@ button:hover {
   transform: translateY(-2px);
   box-shadow:0 6px 15px rgba(0,0,0,0.15);
 }
-
-/* STATUS */
 .status {
   text-align:center;
   margin-top:18px;
@@ -127,57 +111,68 @@ button:hover {
 <!-- FORMULAIRE DE CONNEXION -->
 <div id="login" style="max-width:300px;margin:50px auto;text-align:center;padding:20px;background:#fff;border-radius:12px;box-shadow:0 8px 20px rgba(0,0,0,0.08);">
   <h2>Connexion administrateur</h2>
-  <input type="email" id="email" placeholder="Email" style="width:100%;padding:10px;margin-top:10px;border-radius:8px;border:1px solid #ccc;"><br>
-  <input type="password" id="password" placeholder="Mot de passe" style="width:100%;padding:10px;margin-top:10px;border-radius:8px;border:1px solid #ccc;"><br>
-  <button id="loginBtn" style="margin-top:15px;padding:10px 20px;background:#1e88e5;color:#fff;border:none;border-radius:8px;cursor:pointer;">Se connecter</button>
+  <input type="email" id="email" placeholder="Email"><br>
+  <input type="password" id="password" placeholder="Mot de passe"><br>
+  <button id="loginBtn">Se connecter</button>
   <p id="loginStatus" style="color:red;margin-top:10px;"></p>
 </div>
 
-<!-- TABLEAU DE BORD -->
 <h1>Tableau de bord – Prévisions météo 3 jours</h1>
 
 <div class="dashboard">
-  <!-- JOUR 1 -->
+  <!-- 3 cartes pour les 3 jours -->
   <div class="card" id="card1">
     <h2 id="title1">Jour 1</h2>
-    <label>Date</label>
-    <input type="date" id="date1">
-    <label>Condition météo</label>
-    <select id="condition1"></select>
-    <div class="preview"><img id="icon1"></div>
-    <label>Description</label>
-    <textarea id="desc1" rows="3"></textarea>
+    <label>Date</label><input type="date" id="date1">
+    <label>Decazeville</label><select id="decazeville1"></select>
+    <label>Millau</label><select id="millau1"></select>
+    <label>Mur-de-Barrez</label><select id="mur1"></select>
+    <div class="preview">
+      <img id="icon_decazeville1">
+      <img id="icon_millau1">
+      <img id="icon_mur1">
+    </div>
+    <label>Température max</label><input type="number" id="temp1">
+    <label>Flèche température ↑ / ↓</label>
+    <select id="arrow1"><option value="up">↑</option><option value="down">↓</option></select>
   </div>
 
-  <!-- JOUR 2 -->
   <div class="card" id="card2">
     <h2 id="title2">Jour 2</h2>
-    <label>Date</label>
-    <input type="date" id="date2">
-    <label>Condition météo</label>
-    <select id="condition2"></select>
-    <div class="preview"><img id="icon2"></div>
-    <label>Description</label>
-    <textarea id="desc2" rows="3"></textarea>
+    <label>Date</label><input type="date" id="date2">
+    <label>Decazeville</label><select id="decazeville2"></select>
+    <label>Millau</label><select id="millau2"></select>
+    <label>Mur-de-Barrez</label><select id="mur2"></select>
+    <div class="preview">
+      <img id="icon_decazeville2">
+      <img id="icon_millau2">
+      <img id="icon_mur2">
+    </div>
+    <label>Température max</label><input type="number" id="temp2">
+    <label>Flèche température ↑ / ↓</label>
+    <select id="arrow2"><option value="up">↑</option><option value="down">↓</option></select>
   </div>
 
-  <!-- JOUR 3 -->
   <div class="card" id="card3">
     <h2 id="title3">Jour 3</h2>
-    <label>Date</label>
-    <input type="date" id="date3">
-    <label>Condition météo</label>
-    <select id="condition3"></select>
-    <div class="preview"><img id="icon3"></div>
-    <label>Description</label>
-    <textarea id="desc3" rows="3"></textarea>
+    <label>Date</label><input type="date" id="date3">
+    <label>Decazeville</label><select id="decazeville3"></select>
+    <label>Millau</label><select id="millau3"></select>
+    <label>Mur-de-Barrez</label><select id="mur3"></select>
+    <div class="preview">
+      <img id="icon_decazeville3">
+      <img id="icon_millau3">
+      <img id="icon_mur3">
+    </div>
+    <label>Température max</label><input type="number" id="temp3">
+    <label>Flèche température ↑ / ↓</label>
+    <select id="arrow3"><option value="up">↑</option><option value="down">↓</option></select>
   </div>
 </div>
 
 <button id="save">💾 Sauvegarder les prévisions</button>
 <div class="status" id="status"></div>
 
-<!-- FIREBASE -->
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/12.8.0/firebase-app.js";
 import { getFirestore, doc, setDoc, getDoc } from "https://www.gstatic.com/firebasejs/12.8.0/firebase-firestore.js";
@@ -198,7 +193,7 @@ const db = getFirestore(app);
 const auth = getAuth(app);
 
 const conditions = {
-  soleil:{label:"Ensoleillé",icon:"https://primary.jwwb.nl/public/q/t/q/temp-uozhroxmecrdemnjgoky/soleil-high-5ydohv.png"},
+soleil:{label:"Ensoleillé",icon:"https://primary.jwwb.nl/public/q/t/q/temp-uozhroxmecrdemnjgoky/soleil-high-5ydohv.png"},
   soleil_nuages:{label:"Soleil et nuages",icon:"https://primary.jwwb.nl/public/q/t/q/temp-uozhroxmecrdemnjgoky/soleil-et-nuage-high.png"},
   eclaircies:{label:"Éclaircies",icon:"https://primary.jwwb.nl/public/q/t/q/temp-uozhroxmecrdemnjgoky/eclaircies-high.png"},
   nuageux:{label:"Nuageux",icon:"https://primary.jwwb.nl/public/q/t/q/temp-uozhroxmecrdemnjgoky/nuageux-high-nctmr4.png"},
@@ -222,77 +217,77 @@ const conditions = {
   vent_faible:{label:"Vent faible",icon:"https://primary.jwwb.nl/public/q/t/q/temp-uozhroxmecrdemnjgoky/logo_initiale_marron-_gourmand_-l-gant_minimaliste-removebg-preview-high.png"},
   vent_modere:{label:"Vent modéré",icon:"https://primary.jwwb.nl/public/q/t/q/temp-uozhroxmecrdemnjgoky/logo_initiale_marron-_gourmand_-l-gant_minimaliste__1_-removebg-preview-high-062t0p.png"},
   vent_fort:{label:"Vent fort",icon:"https://primary.jwwb.nl/public/q/t/q/temp-uozhroxmecrdemnjgoky/logo_initiale_marron-_gourmand_-l-gant_minimaliste__2_-removebg-preview-removebg-preview-high.png"},
-  vent_tres_fort:{label:"Vent très fort",icon:"https://primary.jwwb.nl/public/q/t/q/temp-uozhroxmecrdemnjgoky/logo_initiale_marron-_gourmand_-l-gant_minimaliste__3_-removebg-preview-high.png"}
+  vent_tres_fort:{label:"Vent très fort",icon:"https://primary.jwwb.nl/public/q/t/q/temp-uozhroxmecrdemnjgoky/logo_initiale_marron-_gourmand_-l-gant_minimaliste__3_-removebg-preview-high.png"},
 };
 
-
-function initSelect(n){
-  const select = document.getElementById("condition"+n);
-  const icon = document.getElementById("icon"+n);
-  for(const key in conditions){
-    const o = document.createElement("option");
-    o.value = key;
-    o.textContent = conditions[key].label;
-    select.appendChild(o);
-  }
-  select.onchange = () => icon.src = conditions[select.value].icon;
-  icon.src = conditions[select.value].icon;
+function initSelects(n){
+  ["decazeville","millau","mur"].forEach(city=>{
+    const sel = document.getElementById(city+n);
+    for(const key in conditions){
+      const o = document.createElement("option");
+      o.value = key;
+      o.textContent = key;
+      sel.appendChild(o);
+    }
+    sel.onchange = ()=>{
+      document.getElementById("icon_"+city+n).src = conditions[sel.value]?.icon || "";
+    };
+  });
 }
 
 function updateTitle(n){
   const dateInput = document.getElementById("date"+n);
   const title = document.getElementById("title"+n);
-  dateInput.addEventListener("change",()=> {
+  dateInput.addEventListener("change",()=>{
     if(dateInput.value){
-      const options = {weekday:'short',day:'numeric',month:'short'};
       const d = new Date(dateInput.value);
-      title.textContent = d.toLocaleDateString('fr-FR', options);
-    } else {
-      title.textContent = "Jour "+n;
-    }
+      title.textContent = d.toLocaleDateString('fr-FR',{weekday:'short',day:'numeric',month:'short'});
+    } else title.textContent = "Jour "+n;
   });
 }
 
 [1,2,3].forEach(n=>{
-  initSelect(n);
+  initSelects(n);
   updateTitle(n);
 });
 
 async function loadData(){
   for(let i=1;i<=3;i++){
-    const docRef = doc(db,"previsions3jours","jour"+i);
-    const snap = await getDoc(docRef);
+    const snap = await getDoc(doc(db,"previsions3jours","jour"+i));
     if(snap.exists()){
       const data = snap.data();
       document.getElementById("date"+i).value = data.date || '';
-      document.getElementById("condition"+i).value = data.condition || '';
-      document.getElementById("icon"+i).src = conditions[data.condition]?.icon || '';
-      document.getElementById("desc"+i).value = data.description || '';
+      ["decazeville","millau","mur"].forEach(city=>{
+        document.getElementById(city+i).value = data[city] || '';
+        document.getElementById("icon_"+city+i).src = conditions[data[city]]?.icon || "";
+      });
+      document.getElementById("temp"+i).value = data.temp_max || '';
+      document.getElementById("arrow"+i).value = data.temp_max_arrow || 'up';
       if(data.date) updateTitle(i);
     }
   }
 }
 
-// SAUVEGARDER LES DONNÉES
-document.getElementById("save").onclick = async ()=> {
+document.getElementById("save").onclick = async ()=>{
   for(let i=1;i<=3;i++){
     await setDoc(doc(db,"previsions3jours","jour"+i),{
       date:document.getElementById("date"+i).value,
-      condition:document.getElementById("condition"+i).value,
-      description:document.getElementById("desc"+i).value
+      decazeville:document.getElementById("decazeville"+i).value,
+      millau:document.getElementById("millau"+i).value,
+      mur:document.getElementById("mur"+i).value,
+      temp_max:Number(document.getElementById("temp"+i).value),
+      temp_max_arrow:document.getElementById("arrow"+i).value
     });
   }
   document.getElementById("status").textContent="✅ Prévisions sauvegardées avec succès";
 };
 
-// AUTHENTICATION FIREBASE
-// Masquer le dashboard avant login
+// Auth Firebase
 document.getElementById("save").style.display="none";
 document.querySelector(".dashboard").style.display="none";
 document.querySelector("h1").style.display="none";
 
-// Vérifier si utilisateur connecté
-onAuthStateChanged(auth, user=>{
+onAuthStateChanged(auth,user=>{
   if(user){
     document.getElementById("login").style.display="none";
     document.getElementById("save").style.display="block";
@@ -307,7 +302,6 @@ onAuthStateChanged(auth, user=>{
   }
 });
 
-// Bouton connexion
 document.getElementById("loginBtn").onclick = async ()=>{
   const email = document.getElementById("email").value;
   const password = document.getElementById("password").value;
