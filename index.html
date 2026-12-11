@@ -193,31 +193,32 @@ const db = getFirestore(app);
 const auth = getAuth(app);
 
 const conditions = {
-soleil:{label:"Ensoleillé",icon:"https://primary.jwwb.nl/public/q/t/q/temp-uozhroxmecrdemnjgoky/soleil-high-5ydohv.png"},
-  soleil_nuages:{label:"Soleil et nuages",icon:"https://primary.jwwb.nl/public/q/t/q/temp-uozhroxmecrdemnjgoky/soleil-et-nuage-high.png"},
-  eclaircies:{label:"Éclaircies",icon:"https://primary.jwwb.nl/public/q/t/q/temp-uozhroxmecrdemnjgoky/eclaircies-high.png"},
-  nuageux:{label:"Nuageux",icon:"https://primary.jwwb.nl/public/q/t/q/temp-uozhroxmecrdemnjgoky/nuageux-high-nctmr4.png"},
-
-  averses_localisées:{label:"Averses localisées",icon:"https://primary.jwwb.nl/public/q/t/q/temp-uozhroxmecrdemnjgoky/passages-pluvieux-high-qpysrh.png"},
-  pluie_faible:{label:"Pluie faible",icon:"https://primary.jwwb.nl/public/q/t/q/temp-uozhroxmecrdemnjgoky/pluie-faible-high-lwo4k5.png"},
-  pluie_moderee:{label:"Pluie modérée",icon:"https://primary.jwwb.nl/public/q/t/q/temp-uozhroxmecrdemnjgoky/pluie-mod-r-high-omk8vs.png"},
-  pluie_forte:{label:"Pluie forte",icon:"https://primary.jwwb.nl/public/q/t/q/temp-uozhroxmecrdemnjgoky/pluie-forte-high.png"},
-
-  orage:{label:"Orages",icon:"https://primary.jwwb.nl/public/q/t/q/temp-uozhroxmecrdemnjgoky/orage-high-2ijlyg.png"},
-  orage_isolé:{label:"Orages isolés",icon:"https://primary.jwwb.nl/public/q/t/q/temp-uozhroxmecrdemnjgoky/passages-orageux-high-6ppgfs.png"},
-  orage_violent:{label:"Orages violents",icon:"https://primary.jwwb.nl/public/q/t/q/temp-uozhroxmecrdemnjgoky/orage-fort-high.png"},
-
-  neige_localisée:{label:"Neige localisée",icon:"https://primary.jwwb.nl/public/q/t/q/temp-uozhroxmecrdemnjgoky/neige-claircies-high-ajzfn1.png"},
-  neige_faible:{label:"Neige faible",icon:"https://primary.jwwb.nl/public/q/t/q/temp-uozhroxmecrdemnjgoky/neige-faible-high-goeaq0.png"},
-  neige_modere:{label:"Neige modérée",icon:"https://primary.jwwb.nl/public/q/t/q/temp-uozhroxmecrdemnjgoky/neige-mod-r-high-hw687j.png"},
-  neige_forte:{label:"Neige forte",icon:"https://primary.jwwb.nl/public/q/t/q/temp-uozhroxmecrdemnjgoky/neige-forte-high.png"},
-
-  pluie_neige:{label:"Pluie et neige mêlées",icon:"https://primary.jwwb.nl/public/q/t/q/temp-uozhroxmecrdemnjgoky/copie_de_copie_de_aesthetic_phone_mockup_instagram_post__9_-removebg-preview-high.png"},
-
-  vent_faible:{label:"Vent faible",icon:"https://primary.jwwb.nl/public/q/t/q/temp-uozhroxmecrdemnjgoky/logo_initiale_marron-_gourmand_-l-gant_minimaliste-removebg-preview-high.png"},
-  vent_modere:{label:"Vent modéré",icon:"https://primary.jwwb.nl/public/q/t/q/temp-uozhroxmecrdemnjgoky/logo_initiale_marron-_gourmand_-l-gant_minimaliste__1_-removebg-preview-high-062t0p.png"},
-  vent_fort:{label:"Vent fort",icon:"https://primary.jwwb.nl/public/q/t/q/temp-uozhroxmecrdemnjgoky/logo_initiale_marron-_gourmand_-l-gant_minimaliste__2_-removebg-preview-removebg-preview-high.png"},
-  vent_tres_fort:{label:"Vent très fort",icon:"https://primary.jwwb.nl/public/q/t/q/temp-uozhroxmecrdemnjgoky/logo_initiale_marron-_gourmand_-l-gant_minimaliste__3_-removebg-preview-high.png"},
+soleil:{label:"Ensoleillé",icon:"https://primary.jwwb.nl/public/q/t/q/temp-uozhroxmecrdemnjgoky/copie-de-copie-de-aesthetic-phone-mockup-instagram-post-17-1-high.png?enable-io=true&width=532"},
+ soleil:{label:"Ensoleillé",icon:"https://primary.jwwb.nl/public/q/t/q/temp-uozhroxmecrdemnjgoky/copie-de-copie-de-aesthetic-phone-mockup-instagram-post-17-1-high.png?enable-io=true&width=532"},
+ soleil_nuages:{label:"Ensoleillé avec nuages possibles",icon:"https://primary.jwwb.nl/public/q/t/q/temp-uozhroxmecrdemnjgoky/copie-de-copie-de-aesthetic-phone-mockup-instagram-post-18-1-high.png?enable-io=true&width=532"},
+ eclaircies:{label:"Nuages et éclaircies",icon:"https://primary.jwwb.nl/public/q/t/q/temp-uozhroxmecrdemnjgoky/copie-de-copie-de-aesthetic-phone-mockup-instagram-post-16-1-high.png?enable-io=true&width=532"},
+ nuageux:{label:"Nuageux",icon:"https://primary.jwwb.nl/public/q/t/q/temp-uozhroxmecrdemnjgoky/copie-de-copie-de-aesthetic-phone-mockup-instagram-post-19-1-high.png?enable-io=true&width=532"},
+ averses_localisées:{label:"Averses Localisées",icon:"https://primary.jwwb.nl/public/q/t/q/temp-uozhroxmecrdemnjgoky/copie-de-copie-de-aesthetic-phone-mockup-instagram-post-20-1-high.png?enable-io=true&width=532"},
+ averses_soleil:{label:"Averses + éclaircies",icon:"https://primary.jwwb.nl/public/q/t/q/temp-uozhroxmecrdemnjgoky/copie-de-copie-de-aesthetic-phone-mockup-instagram-post-24-1-high.png?enable-io=true&width=532"},
+ pluie_faible:{label:"Pluie faible",icon:"https://primary.jwwb.nl/public/q/t/q/temp-uozhroxmecrdemnjgoky/copie-de-copie-de-aesthetic-phone-mockup-instagram-post-21-1-high.png?enable-io=true&width=532"},
+ averses_localisés_eclaircies:{label:"Averses localisées et éclaircies",icon:"https://primary.jwwb.nl/public/q/t/q/temp-uozhroxmecrdemnjgoky/copie-de-copie-de-aesthetic-phone-mockup-instagram-post-24-1-high.png?enable-io=true&width=532"},
+ pluie_moderee:{label:"Pluie modérée",icon:"https://primary.jwwb.nl/public/q/t/q/temp-uozhroxmecrdemnjgoky/copie-de-copie-de-aesthetic-phone-mockup-instagram-post-22-1-high.png?enable-io=true&width=532"},
+ pluie_forte:{label:"Forte pluie ⚠️",icon:"https://primary.jwwb.nl/public/q/t/q/temp-uozhroxmecrdemnjgoky/copie-de-copie-de-aesthetic-phone-mockup-instagram-post-23-1-high.png?enable-io=true&width=532"},
+ orage:{label:"Orages",icon:"https://primary.jwwb.nl/public/q/t/q/temp-uozhroxmecrdemnjgoky/copie-de-copie-de-aesthetic-phone-mockup-instagram-post-25-1-high.png?enable-io=true&width=532"},
+ orage_isolé:{label:"Risque d'orages isolées",icon:"https://primary.jwwb.nl/public/q/t/q/temp-uozhroxmecrdemnjgoky/copie-de-copie-de-aesthetic-phone-mockup-instagram-post-26-1-high.png?enable-io=true&width=532"},
+ orage_violent:{label:"Risque d'orages violents ⚠️",icon:"https://primary.jwwb.nl/public/q/t/q/temp-uozhroxmecrdemnjgoky/copie-de-copie-de-aesthetic-phone-mockup-instagram-post-27-1-high.png?enable-io=true&width=532"},
+ neige_localisée:{label:"Neige localisée",icon:"https://primary.jwwb.nl/public/q/t/q/temp-uozhroxmecrdemnjgoky/copie-de-copie-de-aesthetic-phone-mockup-instagram-post-28-high.png?enable-io=true&width=532"},
+ neige_faible:{label:"Faibles chutes de neige",icon:"https://primary.jwwb.nl/public/q/t/q/temp-uozhroxmecrdemnjgoky/copie-de-copie-de-aesthetic-phone-mockup-instagram-post-29-1-high.png?enable-io=true&width=532"},
+ neige_modéré:{label:"Chutes de neige modérées",icon:"https://primary.jwwb.nl/public/q/t/q/temp-uozhroxmecrdemnjgoky/copie-de-copie-de-aesthetic-phone-mockup-instagram-post-30-1-high.png?enable-io=true&width=532"},
+ neige_forte:{label:"Fortes chutes de neige ⚠️",icon:"https://primary.jwwb.nl/public/q/t/q/temp-uozhroxmecrdemnjgoky/copie-de-copie-de-aesthetic-phone-mockup-instagram-post-31-1-high.png?enable-io=true&width=532"},
+ pluie_neige:{label:"Pluies et neige mêlées",icon:"https://primary.jwwb.nl/public/q/t/q/temp-uozhroxmecrdemnjgoky/copie-de-copie-de-aesthetic-phone-mockup-instagram-post-32-1-high.png?enable-io=true&width=532"},
+ Brouillard:{label:"Brouillard",icon:"https://primary.jwwb.nl/public/q/t/q/temp-uozhroxmecrdemnjgoky/copie-de-copie-de-aesthetic-phone-mockup-instagram-post-33-1-high.png?enable-io=true&width=532"},
+ Brouillard_givrant:{label:"Brouillard givrant ⚠️",icon:"https://primary.jwwb.nl/public/q/t/q/temp-uozhroxmecrdemnjgoky/copie-de-copie-de-aesthetic-phone-mockup-instagram-post-34-1-high.png?enable-io=true&width=532"},
+ risque_brouillard_givrant:{label:"Risque de brouillard givrant ⚠️",icon:"https://primary.jwwb.nl/public/q/t/q/temp-uozhroxmecrdemnjgoky/copie-de-copie-de-aesthetic-phone-mockup-instagram-post-34-1-high.png?enable-io=true&width=532"},
+ vent_faible:{label:"Vent faible",icon:"https://primary.jwwb.nl/public/q/t/q/temp-uozhroxmecrdemnjgoky/logo_initiale_marron-_gourmand_-l-gant_minimaliste-removebg-preview-high.png"},
+ vent_modere:{label:"Vent modéré",icon:"https://primary.jwwb.nl/public/q/t/q/temp-uozhroxmecrdemnjgoky/logo_initiale_marron-_gourmand_-l-gant_minimaliste__1_-removebg-preview-high-062t0p.png"},
+ vent_fort:{label:"Vent fort",icon:"https://primary.jwwb.nl/public/q/t/q/temp-uozhroxmecrdemnjgoky/logo_initiale_marron-_gourmand_-l-gant_minimaliste__2_-removebg-preview-removebg-preview-high.png"},
+ vent_tres_fort:{label:"Vent très fort",icon:"https://primary.jwwb.nl/public/q/t/q/temp-uozhroxmecrdemnjgoky/logo_initiale_marron-_gourmand_-l-gant_minimaliste__3_-removebg-preview-high.png"},
 };
 
 function initSelects(n){
