@@ -73,20 +73,22 @@ $("auto").onclick=async()=>{
  say("Récupération…");
  try{
   const P=Object.values(villes).flatMap(z=>z[1]);
-  const r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${P.map(p=>p[0])}&longitude=${P.map(p=>p[1])}&daily=weather_code,temperature_2m_max,temperature_2m_min,wind_gusts_10m_max&timezone=Europe%2FParis&forecast_days=4`);
+  const r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${P.map(p=>p[0])}&longitude=${P.map(p=>p[1])}&daily=weather_code,temperature_2m_max,temperature_2m_min,wind_gusts_10m_max&timezone=Europe%2FParis&forecast_days=4&models=meteofrance_seamless`);
   if(!r.ok)throw 0;
   const data=await r.json();
-  const moy=t=>Math.round(t.reduce((x,y)=>x+y)/t.length);
+  const ok=t=>t.filter(x=>x!=null);
+  const moy=t=>ok(t).length?Math.round(ok(t).reduce((x,y)=>x+y)/ok(t).length):"";
   let i=0;
   for(const [k,z] of Object.entries(villes)){
    const pts=data.slice(i,i+=z[1].length).map(p=>p.daily);
    [1,2,3].forEach(j=>{
     const col=n=>pts.map(d=>d[n][j]);
+    const c=ok(col("weather_code")).sort((x,y)=>x-y),g=ok(col("wind_gusts_10m_max"));
     put("date"+j,pts[0].time[j]);
-    put(k+j,code(col("weather_code").sort((x,y)=>x-y)[1]));
+    put(k+j,c.length?code(c[Math.floor(c.length/2)]):"");
     put(k+"min"+j,moy(col("temperature_2m_min")));
     put(k+"max"+j,moy(col("temperature_2m_max")));
-    put(k+"raf"+j,Math.round(Math.max(...col("wind_gusts_10m_max"))));
+    put(k+"raf"+j,g.length?Math.round(Math.max(...g)):"");
    });
   }
   [1,2,3].forEach(j=>{put("texte"+j,"");put("confiance"+j,"")});
@@ -101,9 +103,9 @@ $("save").onclick=async()=>{
   for(const k in villes){
    d[k]=$(k+j).value;
    d.villes[k]={min:val(k+"min"+j),max:val(k+"max"+j),raf:val(k+"raf"+j)};
-   if(!d.date||!d[k]||d.villes[k].max===null)return say(`❌ Jour ${j} : date, temps ou max manquant.`);
   }
-  d.temp_max=Math.max(...Object.values(d.villes).map(t=>t.max));
+  const m=Object.values(d.villes).map(t=>t.max).filter(x=>x!==null);
+  d.temp_max=m.length?Math.max(...m):null;
   d.temp_max_arrow=prec===null||d.temp_max>=prec?"up":"down";prec=d.temp_max;
   b.set(doc(db,"previsions3jours","jour"+j),d);
  }
@@ -113,11 +115,13 @@ $("save").onclick=async()=>{
 onAuthStateChanged(auth,async user=>{
  $("login").hidden=!!user;$("app").hidden=!user;
  if(!user)return;
+ $("save").disabled=true;
  for(const j of [1,2,3]){
   const d=(await getDoc(doc(db,"previsions3jours","jour"+j))).data();if(!d)continue;
   put("date"+j,d.date);put("texte"+j,d.texte);put("confiance"+j,d.confiance);
   for(const k in villes){put(k+j,d[k]);for(const f of ["min","max","raf"])put(k+f+j,d.villes?.[k]?.[f])}
  }
+ $("save").disabled=false;
 });
 $("loginBtn").onclick=async()=>{try{await signInWithEmailAndPassword(auth,$("email").value,$("password").value);say("")}catch{say("❌ Email ou mot de passe incorrect")}};
 </script></body></html>
