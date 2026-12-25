@@ -1,318 +1,123 @@
 <!DOCTYPE html>
-<html lang="fr">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tableau de bord – Prévisions 3 jours</title>
 <style>
-body {
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-  background: linear-gradient(135deg,#f4f6f8,#e8eef3);
-  margin:0;
-  padding:20px;
-}
-h1 {
-  text-align:center;
-  font-size:24px;
-  color:#1e88e5;
-  margin-bottom:25px;
-  letter-spacing:1px;
-}
-.dashboard {
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
-  gap:20px;
-}
-.card {
-  background: linear-gradient(145deg,#ffffff,#f1f5f9);
-  border-radius:15px;
-  padding:20px;
-  box-shadow:0 8px 20px rgba(0,0,0,0.08);
-  transition: transform 0.3s, box-shadow 0.3s;
-  position:relative;
-}
-.card:hover {
-  transform: translateY(-5px);
-  box-shadow:0 12px 25px rgba(0,0,0,0.12);
-}
-.card h2 {
-  font-size:18px;
-  margin-bottom:15px;
-  text-align:center;
-  color:#333;
-  font-weight:600;
-  border-bottom:2px solid #1e88e5;
-  padding-bottom:8px;
-}
-label {
-  font-size:13px;
-  display:block;
-  margin-top:12px;
-  color:#555;
-  font-weight:500;
-}
-input, select, textarea {
-  width:100%;
-  padding:10px 12px;
-  margin-top:5px;
-  border-radius:12px;
-  border:1px solid #ccc;
-  font-size:14px;
-  transition: all 0.3s;
-  box-sizing:border-box;
-}
-input:focus, select:focus, textarea:focus {
-  border-color:#1e88e5;
-  box-shadow:0 0 8px rgba(30,136,229,0.2);
-  outline:none;
-}
-textarea { resize:vertical; }
-.preview {
-  text-align:center;
-  margin-top:15px;
-  padding:10px 0;
-  background:#f0f4f8;
-  border-radius:12px;
-}
-.preview img {
-  max-width:350px;
-  transition: transform 0.3s;
-}
-.preview img:hover { transform: scale(1.05); }
-button {
-  margin-top:25px;
-  width:100%;
-  padding:14px;
-  font-size:16px;
-  background:#1e88e5;
-  color:#fff;
-  border:none;
-  border-radius:12px;
-  cursor:pointer;
-  font-weight:600;
-  transition: all 0.3s;
-}
-button:hover {
-  background:#1565c0;
-  transform: translateY(-2px);
-  box-shadow:0 6px 15px rgba(0,0,0,0.15);
-}
-.status {
-  text-align:center;
-  margin-top:18px;
-  font-size:15px;
-  color:#1e88e5;
-  font-weight:500;
-}
-</style>
-</head>
-<body>
-
-<!-- FORMULAIRE DE CONNEXION -->
-<div id="login" style="max-width:300px;margin:50px auto;text-align:center;padding:20px;background:#fff;border-radius:12px;box-shadow:0 8px 20px rgba(0,0,0,0.08);">
-  <h2>Connexion administrateur</h2>
-  <input type="email" id="email" placeholder="Email"><br>
-  <input type="password" id="password" placeholder="Mot de passe"><br>
-  <button id="loginBtn">Se connecter</button>
-  <p id="loginStatus" style="color:red;margin-top:10px;"></p>
+*{box-sizing:border-box}
+body{margin:0;padding:16px;font-family:'Segoe UI',Verdana,sans-serif;background:#eef2f6}
+#jours{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+fieldset{background:#fff;border:1px solid #ccd;border-radius:12px;min-width:0}
+input,select,textarea,button{font:inherit;padding:8px;margin:3px 0;width:100%;border:1px solid #bbc;border-radius:8px}
+button{background:#14405f;color:#fff;cursor:pointer;margin:8px 0}
+.n{display:flex;gap:4px}
+#login{max-width:300px;margin:40px auto}
+[hidden]{display:none!important}
+#status{font-weight:700;text-align:center}
+</style></head><body>
+<div id="login"><h2>Connexion administrateur</h2><input type="email" id="email" placeholder="Email"><input type="password" id="password" placeholder="Mot de passe"><button id="loginBtn">Se connecter</button></div>
+<div id="app" hidden>
+<button id="auto">⚡ Pré-remplir depuis les modèles (à vérifier)</button>
+<div id="jours"></div>
+<button id="save">💾 Publier les prévisions</button>
 </div>
-
-<h1>Tableau de bord – Prévisions météo 3 jours</h1>
-
-<div class="dashboard">
-  <!-- 3 cartes pour les 3 jours -->
-  <div class="card" id="card1">
-    <h2 id="title1">Jour 1</h2>
-    <label>Date</label><input type="date" id="date1">
-    <label>Decazeville</label><select id="decazeville1"></select>
-    <label>Millau</label><select id="millau1"></select>
-    <label>Mur-de-Barrez</label><select id="mur1"></select>
-    <div class="preview">
-      <img id="icon_decazeville1">
-      <img id="icon_millau1">
-      <img id="icon_mur1">
-    </div>
-    <label>Température max</label><input type="number" id="temp1">
-    <label>Flèche température ↑ / ↓</label>
-    <select id="arrow1"><option value="up">↑</option><option value="down">↓</option></select>
-  </div>
-
-  <div class="card" id="card2">
-    <h2 id="title2">Jour 2</h2>
-    <label>Date</label><input type="date" id="date2">
-    <label>Decazeville</label><select id="decazeville2"></select>
-    <label>Millau</label><select id="millau2"></select>
-    <label>Mur-de-Barrez</label><select id="mur2"></select>
-    <div class="preview">
-      <img id="icon_decazeville2">
-      <img id="icon_millau2">
-      <img id="icon_mur2">
-    </div>
-    <label>Température max</label><input type="number" id="temp2">
-    <label>Flèche température ↑ / ↓</label>
-    <select id="arrow2"><option value="up">↑</option><option value="down">↓</option></select>
-  </div>
-
-  <div class="card" id="card3">
-    <h2 id="title3">Jour 3</h2>
-    <label>Date</label><input type="date" id="date3">
-    <label>Decazeville</label><select id="decazeville3"></select>
-    <label>Millau</label><select id="millau3"></select>
-    <label>Mur-de-Barrez</label><select id="mur3"></select>
-    <div class="preview">
-      <img id="icon_decazeville3">
-      <img id="icon_millau3">
-      <img id="icon_mur3">
-    </div>
-    <label>Température max</label><input type="number" id="temp3">
-    <label>Flèche température ↑ / ↓</label>
-    <select id="arrow3"><option value="up">↑</option><option value="down">↓</option></select>
-  </div>
-</div>
-
-<button id="save">💾 Sauvegarder les prévisions</button>
-<div class="status" id="status"></div>
-
+<p id="status"></p>
 <script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/12.8.0/firebase-app.js";
-import { getFirestore, doc, setDoc, getDoc } from "https://www.gstatic.com/firebasejs/12.8.0/firebase-firestore.js";
-import { getAuth, signInWithEmailAndPassword, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/12.8.0/firebase-auth.js";
+import {initializeApp} from "https://www.gstatic.com/firebasejs/12.8.0/firebase-app.js";
+import {getFirestore,doc,getDoc,writeBatch} from "https://www.gstatic.com/firebasejs/12.8.0/firebase-firestore.js";
+import {getAuth,signInWithEmailAndPassword,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/12.8.0/firebase-auth.js";
+const B="https://primary.jwwb.nl/public/q/t/q/temp-uozhroxmecrdemnjgoky/";
+const a=f=>B+f+"-high.png";
+const n=x=>a("copie-de-copie-de-aesthetic-phone-mockup-instagram-post-"+x)+"?enable-io=true&width=532";
+const v=x=>a("logo_initiale_marron-_gourmand_-l-gant_minimaliste"+x);
+const conditions={
+ soleil:["Ensoleillé",B+"soleil-high-5ydohv.png"],
+ soleil_nuages:["Soleil et nuages",a("soleil-et-nuage")],
+ eclaircies:["Éclaircies",a("eclaircies")],
+ nuageux:["Nuageux",B+"nuageux-high-nctmr4.png"],
+ averses_localisées:["Averses localisées",B+"passages-pluvieux-high-qpysrh.png"],
+ averses_soleil:["Averses et éclaircies",n("24-1")],
+ averses_localisés_eclaircies:["Averses localisées et éclaircies",n("24-1")],
+ pluie_faible:["Pluie faible",B+"pluie-faible-high-lwo4k5.png"],
+ pluie_moderee:["Pluie modérée",B+"pluie-mod-r-high-omk8vs.png"],
+ pluie_forte:["Forte pluie ⚠️",a("pluie-forte")],
+ orage:["Orages",B+"orage-high-2ijlyg.png"],
+ orage_isolé:["Orages isolés",B+"passages-orageux-high-6ppgfs.png"],
+ orage_violent:["Orages violents ⚠️",a("orage-fort")],
+ neige_localisée:["Neige localisée",B+"neige-claircies-high-ajzfn1.png"],
+ neige_faible:["Neige faible",B+"neige-faible-high-goeaq0.png"],
+ neige_modéré:["Neige modérée",B+"neige-mod-r-high-hw687j.png"],
+ neige_forte:["Forte neige ⚠️",a("neige-forte")],
+ pluie_neige:["Pluie et neige mêlées",a("copie_de_copie_de_aesthetic_phone_mockup_instagram_post__9_-removebg-preview")],
+ Brouillard:["Brouillard",n("33-1")],
+ Brouillard_givrant:["Brouillard givrant ⚠️",n("34-1")],
+ risque_brouillard_givrant:["Risque de brouillard givrant ⚠️",n("34-1")],
+ vent_faible:["Vent faible",v("-removebg-preview")],
+ vent_modere:["Vent modéré",B+"logo_initiale_marron-_gourmand_-l-gant_minimaliste__1_-removebg-preview-high-062t0p.png"],
+ vent_fort:["Vent fort",v("__2_-removebg-preview-removebg-preview")],
+ vent_tres_fort:["Vent très fort",v("__3_-removebg-preview")]
+};
+const villes={decazeville:["Nord-Ouest",[[44.56,2.25],[44.35,2.04],[44.41,2.29]],27,35],millau:["Sud",[[44.10,3.08],[43.96,2.89],[44.01,3.16]],62,70],mur:["Nord-Est",[[44.84,2.66],[44.68,2.85],[44.52,2.76]],66,28]};
+const firebaseConfig={apiKey:"AIzaSyCYida0D9BAlCHrT8h3eAZ20ldGlENE_GQ",authDomain:"previsions3jours.firebaseapp.com",projectId:"previsions3jours",storageBucket:"previsions3jours.firebasestorage.app",messagingSenderId:"631726155100",appId:"1:631726155100:web:449182b690a1b485864d99"};
+const app=initializeApp(firebaseConfig),db=getFirestore(app),auth=getAuth(app);
+const $=id=>document.getElementById(id),say=t=>$("status").textContent=t;
+const opts=Object.entries(conditions).map(([k,c])=>`<option value="${k}">${c[0]}</option>`).join("");
+const num=(id,ph)=>`<input type="number" id="${id}" placeholder="${ph}">`;
+$("jours").innerHTML=[1,2,3].map(j=>`<fieldset><legend>Jour ${j}</legend><input type="date" id="date${j}">`+
+ Object.entries(villes).map(([k,c])=>`<b>${c[0]}</b><select id="${k}${j}"><option value="">– temps –</option>${opts}</select><div class="n">${num(k+"min"+j,"min °C")}${num(k+"max"+j,"max °C")}${num(k+"raf"+j,"rafales")}</div>`).join("")+
+ `<textarea id="texte${j}" rows="2" placeholder="Votre analyse en une phrase"></textarea><select id="confiance${j}"><option value="">– fiabilité –</option>${[5,4,3,2,1].map(x=>`<option value="${x}">${x}/5</option>`).join("")}</select></fieldset>`).join("");
+const val=id=>$(id).value===""?null:Number($(id).value);
+const put=(id,x)=>$(id).value=x??"";
 
-const firebaseConfig = {
-  apiKey: "AIzaSyCYida0D9BAlCHrT8h3eAZ20ldGlENE_GQ",
-  authDomain: "previsions3jours.firebaseapp.com",
-  projectId: "previsions3jours",
-  storageBucket: "previsions3jours.firebasestorage.app",
-  messagingSenderId: "631726155100",
-  appId: "1:631726155100:web:449182b690a1b485864d99",
-  measurementId: "G-GJBY1Q413Z"
+const code=c=>c===0?"soleil":c===1?"soleil_nuages":c===2?"eclaircies":c===3?"nuageux":c===45?"Brouillard":c===48?"Brouillard_givrant":c>=95?"orage":c>=85?"neige_localisée":c===82?"pluie_forte":c>=80?"averses_localisées":c===77?"neige_localisée":c===75?"neige_forte":c===73?"neige_modéré":c>=71?"neige_faible":c===65||c===67?"pluie_forte":c===63?"pluie_moderee":"pluie_faible";
+
+$("auto").onclick=async()=>{
+ say("Récupération…");
+ try{
+  const P=Object.values(villes).flatMap(z=>z[1]);
+  const r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${P.map(p=>p[0])}&longitude=${P.map(p=>p[1])}&daily=weather_code,temperature_2m_max,temperature_2m_min,wind_gusts_10m_max&timezone=Europe%2FParis&forecast_days=4`);
+  if(!r.ok)throw 0;
+  const data=await r.json();
+  const moy=t=>Math.round(t.reduce((x,y)=>x+y)/t.length);
+  let i=0;
+  for(const [k,z] of Object.entries(villes)){
+   const pts=data.slice(i,i+=z[1].length).map(p=>p.daily);
+   [1,2,3].forEach(j=>{
+    const col=n=>pts.map(d=>d[n][j]);
+    put("date"+j,pts[0].time[j]);
+    put(k+j,code(col("weather_code").sort((x,y)=>x-y)[1]));
+    put(k+"min"+j,moy(col("temperature_2m_min")));
+    put(k+"max"+j,moy(col("temperature_2m_max")));
+    put(k+"raf"+j,Math.round(Math.max(...col("wind_gusts_10m_max"))));
+   });
+  }
+  [1,2,3].forEach(j=>{put("texte"+j,"");put("confiance"+j,"")});
+  say("Pré-rempli pour les 3 prochains jours : vérifiez puis publiez.");
+ }catch{say("❌ Modèles indisponibles, saisissez à la main.")}
 };
 
-const app = initializeApp(firebaseConfig);
-const db = getFirestore(app);
-const auth = getAuth(app);
-
-const conditions = {
-soleil:{label:"Ensoleillé",icon:"https://primary.jwwb.nl/public/q/t/q/temp-uozhroxmecrdemnjgoky/copie-de-copie-de-aesthetic-phone-mockup-instagram-post-17-1-high.png?enable-io=true&width=532"},
- soleil:{label:"Ensoleillé",icon:"https://primary.jwwb.nl/public/q/t/q/temp-uozhroxmecrdemnjgoky/copie-de-copie-de-aesthetic-phone-mockup-instagram-post-17-1-high.png?enable-io=true&width=532"},
- soleil_nuages:{label:"Ensoleillé avec nuages possibles",icon:"https://primary.jwwb.nl/public/q/t/q/temp-uozhroxmecrdemnjgoky/copie-de-copie-de-aesthetic-phone-mockup-instagram-post-18-1-high.png?enable-io=true&width=532"},
- eclaircies:{label:"Nuages et éclaircies",icon:"https://primary.jwwb.nl/public/q/t/q/temp-uozhroxmecrdemnjgoky/copie-de-copie-de-aesthetic-phone-mockup-instagram-post-16-1-high.png?enable-io=true&width=532"},
- nuageux:{label:"Nuageux",icon:"https://primary.jwwb.nl/public/q/t/q/temp-uozhroxmecrdemnjgoky/copie-de-copie-de-aesthetic-phone-mockup-instagram-post-19-1-high.png?enable-io=true&width=532"},
- averses_localisées:{label:"Averses Localisées",icon:"https://primary.jwwb.nl/public/q/t/q/temp-uozhroxmecrdemnjgoky/copie-de-copie-de-aesthetic-phone-mockup-instagram-post-20-1-high.png?enable-io=true&width=532"},
- averses_soleil:{label:"Averses + éclaircies",icon:"https://primary.jwwb.nl/public/q/t/q/temp-uozhroxmecrdemnjgoky/copie-de-copie-de-aesthetic-phone-mockup-instagram-post-24-1-high.png?enable-io=true&width=532"},
- pluie_faible:{label:"Pluie faible",icon:"https://primary.jwwb.nl/public/q/t/q/temp-uozhroxmecrdemnjgoky/copie-de-copie-de-aesthetic-phone-mockup-instagram-post-21-1-high.png?enable-io=true&width=532"},
- averses_localisés_eclaircies:{label:"Averses localisées et éclaircies",icon:"https://primary.jwwb.nl/public/q/t/q/temp-uozhroxmecrdemnjgoky/copie-de-copie-de-aesthetic-phone-mockup-instagram-post-24-1-high.png?enable-io=true&width=532"},
- pluie_moderee:{label:"Pluie modérée",icon:"https://primary.jwwb.nl/public/q/t/q/temp-uozhroxmecrdemnjgoky/copie-de-copie-de-aesthetic-phone-mockup-instagram-post-22-1-high.png?enable-io=true&width=532"},
- pluie_forte:{label:"Forte pluie ⚠️",icon:"https://primary.jwwb.nl/public/q/t/q/temp-uozhroxmecrdemnjgoky/copie-de-copie-de-aesthetic-phone-mockup-instagram-post-23-1-high.png?enable-io=true&width=532"},
- orage:{label:"Orages",icon:"https://primary.jwwb.nl/public/q/t/q/temp-uozhroxmecrdemnjgoky/copie-de-copie-de-aesthetic-phone-mockup-instagram-post-25-1-high.png?enable-io=true&width=532"},
- orage_isolé:{label:"Risque d'orages isolées",icon:"https://primary.jwwb.nl/public/q/t/q/temp-uozhroxmecrdemnjgoky/copie-de-copie-de-aesthetic-phone-mockup-instagram-post-26-1-high.png?enable-io=true&width=532"},
- orage_violent:{label:"Risque d'orages violents ⚠️",icon:"https://primary.jwwb.nl/public/q/t/q/temp-uozhroxmecrdemnjgoky/copie-de-copie-de-aesthetic-phone-mockup-instagram-post-27-1-high.png?enable-io=true&width=532"},
- neige_localisée:{label:"Neige localisée",icon:"https://primary.jwwb.nl/public/q/t/q/temp-uozhroxmecrdemnjgoky/copie-de-copie-de-aesthetic-phone-mockup-instagram-post-28-high.png?enable-io=true&width=532"},
- neige_faible:{label:"Faibles chutes de neige",icon:"https://primary.jwwb.nl/public/q/t/q/temp-uozhroxmecrdemnjgoky/copie-de-copie-de-aesthetic-phone-mockup-instagram-post-29-1-high.png?enable-io=true&width=532"},
- neige_modéré:{label:"Chutes de neige modérées",icon:"https://primary.jwwb.nl/public/q/t/q/temp-uozhroxmecrdemnjgoky/copie-de-copie-de-aesthetic-phone-mockup-instagram-post-30-1-high.png?enable-io=true&width=532"},
- neige_forte:{label:"Fortes chutes de neige ⚠️",icon:"https://primary.jwwb.nl/public/q/t/q/temp-uozhroxmecrdemnjgoky/copie-de-copie-de-aesthetic-phone-mockup-instagram-post-31-1-high.png?enable-io=true&width=532"},
- pluie_neige:{label:"Pluies et neige mêlées",icon:"https://primary.jwwb.nl/public/q/t/q/temp-uozhroxmecrdemnjgoky/copie-de-copie-de-aesthetic-phone-mockup-instagram-post-32-1-high.png?enable-io=true&width=532"},
- Brouillard:{label:"Brouillard",icon:"https://primary.jwwb.nl/public/q/t/q/temp-uozhroxmecrdemnjgoky/copie-de-copie-de-aesthetic-phone-mockup-instagram-post-33-1-high.png?enable-io=true&width=532"},
- Brouillard_givrant:{label:"Brouillard givrant ⚠️",icon:"https://primary.jwwb.nl/public/q/t/q/temp-uozhroxmecrdemnjgoky/copie-de-copie-de-aesthetic-phone-mockup-instagram-post-34-1-high.png?enable-io=true&width=532"},
- risque_brouillard_givrant:{label:"Risque de brouillard givrant ⚠️",icon:"https://primary.jwwb.nl/public/q/t/q/temp-uozhroxmecrdemnjgoky/copie-de-copie-de-aesthetic-phone-mockup-instagram-post-34-1-high.png?enable-io=true&width=532"},
- vent_faible:{label:"Vent faible",icon:"https://primary.jwwb.nl/public/q/t/q/temp-uozhroxmecrdemnjgoky/logo_initiale_marron-_gourmand_-l-gant_minimaliste-removebg-preview-high.png"},
- vent_modere:{label:"Vent modéré",icon:"https://primary.jwwb.nl/public/q/t/q/temp-uozhroxmecrdemnjgoky/logo_initiale_marron-_gourmand_-l-gant_minimaliste__1_-removebg-preview-high-062t0p.png"},
- vent_fort:{label:"Vent fort",icon:"https://primary.jwwb.nl/public/q/t/q/temp-uozhroxmecrdemnjgoky/logo_initiale_marron-_gourmand_-l-gant_minimaliste__2_-removebg-preview-removebg-preview-high.png"},
- vent_tres_fort:{label:"Vent très fort",icon:"https://primary.jwwb.nl/public/q/t/q/temp-uozhroxmecrdemnjgoky/logo_initiale_marron-_gourmand_-l-gant_minimaliste__3_-removebg-preview-high.png"},
+$("save").onclick=async()=>{
+ const b=writeBatch(db);let prec=null;
+ for(const j of [1,2,3]){
+  const d={date:$("date"+j).value,texte:$("texte"+j).value.trim(),confiance:val("confiance"+j),maj:new Date().toISOString(),villes:{}};
+  for(const k in villes){
+   d[k]=$(k+j).value;
+   d.villes[k]={min:val(k+"min"+j),max:val(k+"max"+j),raf:val(k+"raf"+j)};
+   if(!d.date||!d[k]||d.villes[k].max===null)return say(`❌ Jour ${j} : date, temps ou max manquant.`);
+  }
+  d.temp_max=Math.max(...Object.values(d.villes).map(t=>t.max));
+  d.temp_max_arrow=prec===null||d.temp_max>=prec?"up":"down";prec=d.temp_max;
+  b.set(doc(db,"previsions3jours","jour"+j),d);
+ }
+ try{await b.commit();say("✅ Prévisions publiées")}catch{say("❌ Échec de la publication")}
 };
 
-function initSelects(n){
-  ["decazeville","millau","mur"].forEach(city=>{
-    const sel = document.getElementById(city+n);
-    for(const key in conditions){
-      const o = document.createElement("option");
-      o.value = key;
-      o.textContent = key;
-      sel.appendChild(o);
-    }
-    sel.onchange = ()=>{
-      document.getElementById("icon_"+city+n).src = conditions[sel.value]?.icon || "";
-    };
-  });
-}
-
-function updateTitle(n){
-  const dateInput = document.getElementById("date"+n);
-  const title = document.getElementById("title"+n);
-  dateInput.addEventListener("change",()=>{
-    if(dateInput.value){
-      const d = new Date(dateInput.value);
-      title.textContent = d.toLocaleDateString('fr-FR',{weekday:'short',day:'numeric',month:'short'});
-    } else title.textContent = "Jour "+n;
-  });
-}
-
-[1,2,3].forEach(n=>{
-  initSelects(n);
-  updateTitle(n);
+onAuthStateChanged(auth,async user=>{
+ $("login").hidden=!!user;$("app").hidden=!user;
+ if(!user)return;
+ for(const j of [1,2,3]){
+  const d=(await getDoc(doc(db,"previsions3jours","jour"+j))).data();if(!d)continue;
+  put("date"+j,d.date);put("texte"+j,d.texte);put("confiance"+j,d.confiance);
+  for(const k in villes){put(k+j,d[k]);for(const f of ["min","max","raf"])put(k+f+j,d.villes?.[k]?.[f])}
+ }
 });
-
-async function loadData(){
-  for(let i=1;i<=3;i++){
-    const snap = await getDoc(doc(db,"previsions3jours","jour"+i));
-    if(snap.exists()){
-      const data = snap.data();
-      document.getElementById("date"+i).value = data.date || '';
-      ["decazeville","millau","mur"].forEach(city=>{
-        document.getElementById(city+i).value = data[city] || '';
-        document.getElementById("icon_"+city+i).src = conditions[data[city]]?.icon || "";
-      });
-      document.getElementById("temp"+i).value = data.temp_max || '';
-      document.getElementById("arrow"+i).value = data.temp_max_arrow || 'up';
-      if(data.date) updateTitle(i);
-    }
-  }
-}
-
-document.getElementById("save").onclick = async ()=>{
-  for(let i=1;i<=3;i++){
-    await setDoc(doc(db,"previsions3jours","jour"+i),{
-      date:document.getElementById("date"+i).value,
-      decazeville:document.getElementById("decazeville"+i).value,
-      millau:document.getElementById("millau"+i).value,
-      mur:document.getElementById("mur"+i).value,
-      temp_max:Number(document.getElementById("temp"+i).value),
-      temp_max_arrow:document.getElementById("arrow"+i).value
-    });
-  }
-  document.getElementById("status").textContent="✅ Prévisions sauvegardées avec succès";
-};
-
-// Auth Firebase
-document.getElementById("save").style.display="none";
-document.querySelector(".dashboard").style.display="none";
-document.querySelector("h1").style.display="none";
-
-onAuthStateChanged(auth,user=>{
-  if(user){
-    document.getElementById("login").style.display="none";
-    document.getElementById("save").style.display="block";
-    document.querySelector(".dashboard").style.display="grid";
-    document.querySelector("h1").style.display="block";
-    loadData();
-  } else {
-    document.getElementById("login").style.display="block";
-    document.getElementById("save").style.display="none";
-    document.querySelector(".dashboard").style.display="none";
-    document.querySelector("h1").style.display="none";
-  }
-});
-
-document.getElementById("loginBtn").onclick = async ()=>{
-  const email = document.getElementById("email").value;
-  const password = document.getElementById("password").value;
-  try{
-    await signInWithEmailAndPassword(auth,email,password);
-  }catch(e){
-    document.getElementById("loginStatus").textContent="❌ Email ou mot de passe incorrect";
-  }
-};
-</script>
-
-</body>
-</html>
+$("loginBtn").onclick=async()=>{try{await signInWithEmailAndPassword(auth,$("email").value,$("password").value);say("")}catch{say("❌ Email ou mot de passe incorrect")}};
+</script></body></html>
